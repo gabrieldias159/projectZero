@@ -12,6 +12,7 @@ $baseUrl = '/beta/projectZero/public/';
         <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>users">Usuários</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>processos">Processos</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>normas">Normas</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>login">Login</a></li>
       </ul>
     </div>

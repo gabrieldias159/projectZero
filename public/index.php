@@ -22,6 +22,33 @@ switch ($route) {
     case '/processos':
         require_once __DIR__ . '/../views/processos.php';
         break;
+
+    // ── Módulo de Normas Jurídicas ──────────────────────────────────────────
+    case '/normas':
+        require_once __DIR__ . '/../app/Controllers/NormaController.php';
+        (new NormaController())->index();
+        break;
+    case '/normas/show':
+        require_once __DIR__ . '/../app/Controllers/NormaController.php';
+        (new NormaController())->show();
+        break;
+    case '/normas/scrape':
+        require_once __DIR__ . '/../app/Controllers/NormaController.php';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            (new NormaController())->scrapeRun();
+        } else {
+            (new NormaController())->scrapeForm();
+        }
+        break;
+    case '/normas/api/consolidation':
+        require_once __DIR__ . '/../app/Controllers/NormaController.php';
+        (new NormaController())->apiConsolidation();
+        break;
+    case '/normas/api/norma':
+        require_once __DIR__ . '/../app/Controllers/NormaController.php';
+        (new NormaController())->apiNorma();
+        break;
+
     default:
         http_response_code(404);
         require_once __DIR__ . '/../views/404.php';
